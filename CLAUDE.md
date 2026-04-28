@@ -16,19 +16,26 @@ No test suite is configured.
 
 ## Architecture
 
-This is a single-component React 19 app built with Vite. All application logic lives in `src/App.jsx` — there are no sub-components or routing. State is managed entirely with `useState`; there is no external state library or persistence (data resets on page refresh).
+React 19 app built with Vite. No routing, no external state library, no persistence (data resets on page refresh). All state is managed with `useState`.
+
+**Component tree:**
+```
+App                        — owns transactions state, passes onAdd / transactions as props
+├── Summary                — receives transactions, computes and displays income/expenses/balance
+├── TransactionForm        — owns its own form state, calls onAdd(transaction) on submit
+└── TransactionList        — owns filter state, receives transactions and renders filtered table
+```
 
 **Transaction shape:**
 ```js
 { id, description, amount, type, category, date }
 // type: "income" | "expense"
 // category: "food" | "housing" | "utilities" | "transport" | "entertainment" | "salary" | "other"
-// amount: stored as a string (number input value), not a number
+// amount: number
 ```
 
-**Known bugs (intentional — this is a course starter project):**
-- `amount` is stored as a string, so `reduce((sum, t) => sum + t.amount, 0)` does string concatenation instead of addition, breaking the summary totals.
+**Known issue (intentional — this is a course starter project):**
 - "Freelance Work" in seed data is typed as `"expense"` but categorized as `"salary"`.
-- A `.delete-btn` CSS class exists in `App.css` but delete functionality is not implemented in `App.jsx`.
+- A `.delete-btn` CSS class exists in `App.css` but delete functionality is not implemented.
 
 Styling is plain CSS in `src/App.css` with no CSS framework.
